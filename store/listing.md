@@ -171,22 +171,16 @@ https://jayishandsome.github.io/Translate-Master/privacy.html
 | 發布地區 | 所有地區 |
 | 價格 | 免費 |
 
-### 給審核人員的測試說明（選填）
+### 測試操作說明（選填）
+
+後台左邊選單的「測試操作說明」。「憑證」的使用者名稱和密碼**留空**（不需要登入）。「其他操作說明」最多 500 字，貼下面這段（484 字）：
 
 ```
-No account or sign-in is needed.
+No account needed. Default on-device mode sends nothing. Select text on any page and click the 翻譯 button; right-click > 全頁翻譯 translates the page.
 
-1. On desktop Chrome 138 or later, open any English web page (for example https://en.wikipedia.org/wiki/Coffee).
-2. Select a sentence and click the “文 翻譯” (Translate) button that appears next to it. The translation appears in a small card. The first time, Chrome may download a language pack.
-3. Right-click an empty area of the page and choose “全頁翻譯” (Translate full page). Paragraphs are translated in place; use the bar at the bottom right to switch to side-by-side view (對照) or restore the page (還原).
-4. Optional AI mode: open the toolbar popup, choose “AI 模型”, pick a provider. A data-use notice appears first; click 同意並使用 (Agree) to continue, then paste your own API key and click 儲存 (Save). AI mode is optional; the default on-device mode needs no key and sends nothing.
-5. Optional Free AI: in the popup choose “免費 AI” (Free AI). The same data-use notice appears first; nothing is sent until you click 同意並使用 (Agree). Selection translations then use a cloud model, 10 per day with no key; the popup shows how many are left. After that, translations fall back to on-device.
-
-Changes in 3.2.0 for the December 2026 warning:
-- Red Nickel: the free AI server moved to translate-master-free.jayishandsome.workers.dev (named after the developer's GitHub account). The old Cloudflare subdomain has been retired and no longer appears anywhere in the extension. The extension is not affiliated with Google.
-- Purple Nickel: the privacy policy now lists what is collected, when, where it goes, why, how long it is kept, and every party it is shared with (each AI provider and Cloudflare). The extension shows a prominent data-use notice in its popup and asks for consent before any text leaves the device; without consent the background script refuses to send anything.
+Fixes in 3.2.0:
+1. Red Nickel: the free AI server moved to translate-master-free.jayishandsome.workers.dev. The old subdomain is retired. Not affiliated with Google.
+2. Purple Nickel: choosing 免費 AI or an AI provider in the popup first shows a data-use notice; nothing is sent until the user clicks 同意並使用. Privacy policy fully rewritten.
 ```
 
-### 審核提醒（3.2.0 重新送審時）
-
-上面英文那段說明直接貼到「給審核人員的測試說明」欄位，審核的人就看得到兩個問題分別怎麼修的，不需要另外提出申訴。
+這段同時告訴審核的人兩個問題分別怎麼修的，重新送審時不需要另外提出申訴。
