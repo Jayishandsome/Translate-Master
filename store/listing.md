@@ -6,7 +6,7 @@
 
 ## 一、套件
 
-上傳 `translate-master-3.1.2.zip`（用 `npm run package` 產生在 `dist/`，只包含擴充功能本身的檔案：`manifest.json`、`background.js`、`content.js`、`popup.html`、`popup.js`、`welcome.html`、`welcome.js`、`icons/`、`_locales/`、`LICENSE`）。
+上傳 `translate-master-3.2.0.zip`（用 `npm run package` 產生在 `dist/`，只包含擴充功能本身的檔案：`manifest.json`、`background.js`、`content.js`、`popup.html`、`popup.js`、`welcome.html`、`welcome.js`、`icons/`、`_locales/`、`LICENSE`）。
 
 > 3.0.0 起名稱和摘要改由 `_locales/` 依語言提供：繁中、簡中、英文各一份，商店會自動帶入。
 
@@ -16,7 +16,9 @@
 
 > 說明文字裡不要列出 AI 服務商的品牌名稱。第一次送審時因為列了六家服務商的名稱，被判定為「關鍵字垃圾內容」（Yellow Argon）而退件。
 >
-> 「免費 AI」的伺服器已部署在 https://translate-master-free.jayjaygooogle.workers.dev（`background.js` 的 `FREE_AI.endpoint`）。伺服器只接受商店上的擴充功能（ID `hlampgljkkgcpkgkpolliamhdnbmhcea`，設定在 `worker/wrangler.toml` 的 `EXTENSION_IDS`）。
+> 「免費 AI」的伺服器網址在 `background.js` 的 `FREE_AI.endpoint`，只接受商店上的擴充功能（ID `hlampgljkkgcpkgkpolliamhdnbmhcea`，設定在 `worker/wrangler.toml` 的 `EXTENSION_IDS`）。
+>
+> 伺服器網址、說明文字、圖片都**不要出現任何其他公司或品牌的名稱或相似字**。2026 年 12 月曾因為 Cloudflare 子網域取成「…gooogle…」，被判定為冒充 Google（Red Nickel）。
 
 | 欄位 | 內容 |
 |---|---|
@@ -62,7 +64,7 @@
 ・免費、開放原始碼
 
 【隱私】
-不收集任何資料。使用 AI 模型時，只有你按下翻譯的文字會送到你選的服務商。選用免費 AI 時，文字經過開發者的伺服器交給雲端模型翻譯，不會記錄或保存。
+預設的本機翻譯不會送出任何文字。選用免費 AI 或 AI 模型前，設定視窗會先說明會送出哪些資料、送到哪裡，你按下「同意」才會開始。AI 模型只把你按下翻譯的文字送到你選的服務商；免費 AI 把文字經過開發者的伺服器交給雲端模型翻譯，不會記錄或保存。完整說明見隱私權政策。
 隱私權政策：https://jayishandsome.github.io/Translate-Master/privacy.html
 原始碼：https://github.com/Jayishandsome/Translate-Master
 ```
@@ -98,7 +100,7 @@ ALSO
 • Free and open source
 
 PRIVACY
-No data is collected. With an AI model, only the text you choose to translate is sent to the provider you picked. With Free AI, the text passes through the developer's server to a cloud model for translation and is never logged or stored.
+The default on-device mode sends no text anywhere. Before you use Free AI or an AI model, the settings window explains what is sent and where, and nothing is sent until you click Agree. An AI model receives only the text you choose to translate; Free AI passes it through the developer's server to a cloud model and never logs or stores it. See the privacy policy for details.
 Privacy policy: https://jayishandsome.github.io/Translate-Master/privacy.html
 Source code: https://github.com/Jayishandsome/Translate-Master
 ```
@@ -138,11 +140,14 @@ Translates text the user selects on a web page, or the whole page when the user 
 
 | 類別 | 勾選 | 說明 |
 |---|---|---|
-| 網站內容（Website content） | ✅ | 使用者選用 AI 模型並觸發翻譯時，選取的文字或頁面段落會送到使用者自己選的 AI 服務商以取得譯文。使用者選用免費 AI 時，選取的文字和前後文會送到開發者在 Cloudflare 上的伺服器，交給 Cloudflare Workers AI 翻譯，不記錄、不保存。本機翻譯模式不會送出。 |
+| 網站內容（Website content） | ✅ | 使用者在設定視窗看過資料使用說明並按「同意」後才會送出。選用 AI 模型並觸發翻譯時，選取的文字（及前後約 200 字）或畫面附近的段落與網頁標題，會從瀏覽器直接送到使用者自己選的 AI 服務商以取得譯文。選用免費 AI 時，選取的文字和前後文會送到開發者在 Cloudflare 上的伺服器，交給 Cloudflare Workers AI 翻譯，不記錄、不保存。本機翻譯模式不會送出。 |
 | 驗證資訊（Authentication information） | ✅ | 使用者自行輸入的 API 金鑰存在瀏覽器中，呼叫對應服務商時放在請求標頭送出。開發者收不到。 |
-| 個人識別資訊、健康資訊、財務和付款資訊、個人通訊、位置、網路記錄、使用者活動 | ☐ | 不收集。 |
+| 位置（Location，IP 位址） | ✅ | 只在使用者同意並使用免費 AI 時：伺服器用 IP 位址（IPv6 以網段計）計算每天與每分鐘的使用上限、防止濫用。不保存原始 IP，只保存以密鑰計算的雜湊值，換日刪除。 |
+| 個人識別資訊、健康資訊、財務和付款資訊、個人通訊、網路記錄、使用者活動 | ☐ | 不收集。免費 AI 用的「安裝 ID」是隨機編號，不含也不連結任何個人身分。 |
 
 > API 金鑰不會傳給開發者，只會送到使用者選的 AI 服務商。網站內容只有在使用者選用免費 AI 時經過開發者的伺服器轉交翻譯，不記錄、不保存。勾選是為了如實揭露「資料會離開裝置」這件事；寧可多揭露，也不要少揭露，審核比較不會被退回。
+>
+> 「使用者資料隱私權」（Purple Nickel）的要求：說明與同意必須出現在擴充功能自己的介面裡，不能只寫在商店說明或隱私權政策。3.2.0 起，選用免費 AI 或任何一家 AI 服務商前，設定視窗都會先顯示資料使用說明，按「同意」才會送出。
 
 接著勾選三項聲明：
 

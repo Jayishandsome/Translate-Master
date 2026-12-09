@@ -742,5 +742,55 @@
   },
   "engineNote": {
     "message": "You can switch any time in the settings."
+  },
+  "consentFreeTitle": {
+    "message": "Free AI sends text to the cloud"
+  },
+  "consentFreeBody": {
+    "message": "When you click Translate, the selected text, about 200 characters on each side of it, the target language and a random install ID are sent to Context Translator's server on Cloudflare and translated by Cloudflare Workers AI."
+  },
+  "consentFreeExtra": {
+    "message": "The server keeps no text. To count daily use it records the install ID and a hash of your IP address, deleted when the day changes. Full-page translation never uses Free AI."
+  },
+  "consentAITitle": {
+    "message": "AI mode sends text to $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "consentAIBody": {
+    "message": "When you click Translate, the selected text and about 200 characters on each side of it — and for full-page translation, the paragraphs near your view and the page title — are sent with your API key directly from your browser to $P1$ for translation.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "consentAIExtra": {
+    "message": "$P1$ handles this data under its own privacy policy; the developer never receives it. Your key is stored only in your Chrome.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "consentAccept": {
+    "message": "Agree and use"
+  },
+  "consentUseBuiltin": {
+    "message": "No, use on-device"
+  },
+  "needConsentFree": {
+    "message": "To use Free AI, click the 文 icon in the toolbar, read how your data is used and click Agree. This one is on-device."
+  },
+  "needConsentAI": {
+    "message": "To use $P1$, click the 文 icon in the toolbar, read how your data is used and click Agree.",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

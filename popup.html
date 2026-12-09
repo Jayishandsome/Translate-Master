@@ -656,6 +656,28 @@
     text-underline-offset: 3px;
   }
   .help-link:hover { color: var(--ink); }
+
+  /* 資料使用說明：選免費 AI 或 AI 模型時，先說清楚會送出什麼、送到哪裡，按「同意」才開始 */
+  .consent {
+    margin: 12px 0 2px;
+    padding: 12px 14px 14px;
+    background: var(--sheet);
+    border: 1.5px solid var(--vermilion);
+    border-radius: 3px;
+    font-family: var(--sans);
+  }
+  .consent[hidden] { display: none; }
+  .consent h3 { margin: 0 0 6px; color: var(--vermilion-text); font: 700 14px/1.4 var(--serif); }
+  .consent p { margin: 0; color: var(--ink); font-size: 12.5px; line-height: 1.7; }
+  .consent p + p { margin-top: 6px; color: var(--ink-2); }
+  .consent a { color: var(--ink-2); text-underline-offset: 2px; }
+  .consent-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .consent-actions button {
+    height: 32px; padding: 0 14px; border-radius: 3px; cursor: pointer;
+    font: 600 12.5px/1 var(--sans); border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  }
+  .consent-actions .primary { color: var(--seal-text); background: var(--vermilion); border-color: var(--vermilion); }
+  .consent-actions button:focus-visible, .consent a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .help-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
 </style>
 </head>
@@ -711,6 +733,16 @@
           </span>
         </label>
       </fieldset>
+
+      <div class="consent" id="consent" role="region" aria-labelledby="consent-title" hidden>
+        <h3 id="consent-title"></h3>
+        <p id="consent-body"></p>
+        <p><span id="consent-extra"></span> <a href="https://jayishandsome.github.io/Translate-Master/privacy.html" target="_blank" rel="noopener" data-i18n="privacyPolicy">隱私權政策</a></p>
+        <div class="consent-actions">
+          <button type="button" class="primary" id="consent-accept" data-i18n="consentAccept">同意並使用</button>
+          <button type="button" id="consent-decline"></button>
+        </div>
+      </div>
 
       <p class="footnote" id="builtin-info" data-i18n="builtinInfo">首次使用某個語言時，Chrome 需要先下載語言套件。</p>
       <p class="footnote" id="free-info" hidden></p>

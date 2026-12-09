@@ -23,6 +23,10 @@ const TARGET_LANGUAGES = [
 const sync = chrome.storage.sync;
 const local = chrome.storage.local;
 
+// 資料使用同意：免費 AI 和每一家 AI 服務商各自要先同意一次，才會送出任何文字（背景程式也會檢查）。
+// 說明內容有實質改變時把版本加一，使用者會再看到一次說明。
+const CONSENT_VERSION = 1;
+
 function today() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -77,11 +81,71 @@ document.addEventListener("DOMContentLoaded", async () => {
   let savedKey = "";            // 目前服務商已儲存的金鑰
   let customModels = {};
   let defaultModels = {};
+  let consent = {};
   // 免費 AI：背景程式回報有沒有開放、每天幾次；剩下的次數記在 storage.local
   let freeConfig = { enabled: false, dailyLimit: 10 };
   let savedLabelTimer = null;
 
   const keyArea = () => (keyStorage === "local" ? local : sync);
+
+  // ------------------------------------------------------------------
+  // 資料使用說明與同意
+  // ------------------------------------------------------------------
+
+  const consentBox = document.getElementById("consent");
+  const consentTitle = document.getElementById("consent-title");
+  const consentBody = document.getElementById("consent-body");
+  const consentExtra = document.getElementById("consent-extra");
+  const consentAccept = document.getElementById("consent-accept");
+  const consentDecline = document.getElementById("consent-decline");
+  let consentHandlers = null;
+
+  const hasConsent = (target) => target === "builtin" || (consent.version === CONSENT_VERSION && Boolean(consent[target]));
+  const providerLabel = (id) => ({
+    gemini: "Google Gemini", openai: "OpenAI", claude: "Anthropic Claude",
+    deepseek: "DeepSeek", kimi: "Moonshot Kimi", minimax: "MiniMax",
+  })[id] || id;
+
+  const closeConsent = () => {
+    consentBox.hidden = true;
+    consentHandlers = null;
+  };
+
+  // target 是 "free" 或服務商代號。accept / decline 是使用者按下之後要做的事
+  const askConsent = (target, accept, decline) => {
+    consentHandlers = { target, accept, decline };
+    if (target === "free") {
+      consentTitle.textContent = t("consentFreeTitle");
+      consentBody.textContent = t("consentFreeBody");
+      consentExtra.textContent = t("consentFreeExtra");
+      consentDecline.textContent = t("consentUseBuiltin");
+    } else {
+      const name = providerLabel(target);
+      consentTitle.textContent = t("consentAITitle", [name]);
+      consentBody.textContent = t("consentAIBody", [name]);
+      consentExtra.textContent = t("consentAIExtra", [name]);
+      consentDecline.textContent = t("cancel");
+    }
+    consentBox.hidden = false;
+    consentBox.scrollIntoView?.({ block: "nearest" });
+    consentAccept.focus();
+  };
+
+  consentAccept.addEventListener("click", async () => {
+    if (!consentHandlers) return;
+    const { target, accept } = consentHandlers;
+    consent = { ...(consent.version === CONSENT_VERSION ? consent : {}), version: CONSENT_VERSION, [target]: new Date().toISOString() };
+    await sync.set({ dataConsent: consent });
+    closeConsent();
+    await accept?.();
+  });
+
+  consentDecline.addEventListener("click", async () => {
+    if (!consentHandlers) return;
+    const { decline } = consentHandlers;
+    closeConsent();
+    await decline?.();
+  });
   const readKeys = async () => (await keyArea().get("apiKeys")).apiKeys || {};
 
   for (const [code, name] of TARGET_LANGUAGES) languageSelect.add(new Option(name, code));
@@ -221,7 +285,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const version = chrome.runtime.getManifest?.().version;
   if (version) document.getElementById("edition").textContent = `v${version}`;
 
-  const result = await sync.get(["apiProvider", "targetLang", "isEnabled", "usageDate", "usageCount", "keyStorage", "customModels"]);
+  const result = await sync.get(["apiProvider", "targetLang", "isEnabled", "usageDate", "usageCount", "keyStorage", "customModels", "dataConsent"]);
+  consent = result.dataConsent && typeof result.dataConsent === "object" ? result.dataConsent : {};
   keyStorage = result.keyStorage === "local" ? "local" : "sync";
   customModels = result.customModels || {};
   const apiKeys = await readKeys();
@@ -265,6 +330,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderEngine();
   }, () => {});
 
+  // 已經選了免費 AI 或某家服務商、但還沒同意過（例如從舊版更新上來）：先把說明擺出來
+  if (!hasConsent(currentProvider)) {
+    askConsent(currentProvider, () => renderEngine(), async () => {
+      currentProvider = "builtin";
+      renderEngine();
+      await saveProvider();
+    });
+  }
+
   // ------------------------------------------------------------------
   // Events
   // ------------------------------------------------------------------
@@ -279,20 +353,44 @@ document.addEventListener("DOMContentLoaded", async () => {
   engineRadios.forEach((radio) => {
     radio.addEventListener("change", async () => {
       if (!radio.checked) return;
-      currentProvider = radio.value === "ai" ? lastAiProvider : radio.value;
-      renderEngine();
-      await saveProvider();
+      const next = radio.value === "ai" ? lastAiProvider : radio.value;
+      const use = async () => {
+        currentProvider = next;
+        renderEngine();
+        await saveProvider();
+      };
+      closeConsent();
+      if (!hasConsent(next)) {
+        // 還沒同意：選項先維持原狀，等使用者看完說明按「同意」
+        renderEngine();
+        askConsent(next, use, () => renderEngine());
+        return;
+      }
+      await use();
     });
   });
 
   providerSelect.addEventListener("change", async () => {
-    lastAiProvider = providerSelect.value;
-    currentProvider = lastAiProvider;
-    savedKey = (await readKeys())[lastAiProvider] || "";
-    apiKeyInput.value = savedKey;
-    renderVisibility(false);
-    renderEngine();
-    await saveProvider();
+    const next = providerSelect.value;
+    const use = async () => {
+      lastAiProvider = next;
+      currentProvider = lastAiProvider;
+      savedKey = (await readKeys())[lastAiProvider] || "";
+      apiKeyInput.value = savedKey;
+      renderVisibility(false);
+      renderEngine();
+      await saveProvider();
+    };
+    closeConsent();
+    if (!hasConsent(next)) {
+      providerSelect.value = lastAiProvider;
+      askConsent(next, async () => {
+        providerSelect.value = next;
+        await use();
+      }, () => { providerSelect.value = lastAiProvider; });
+      return;
+    }
+    await use();
   });
 
   apiKeyInput.addEventListener("input", renderKeyState);

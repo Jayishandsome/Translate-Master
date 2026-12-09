@@ -742,5 +742,55 @@
   },
   "engineNote": {
     "message": "隨時可以在設定裡換。"
+  },
+  "consentFreeTitle": {
+    "message": "免費 AI 會把文字送到雲端"
+  },
+  "consentFreeBody": {
+    "message": "你按下「翻譯」時，選取的文字、它前後各約 200 字、譯文語言和一組隨機的安裝 ID，會送到隨選翻譯在 Cloudflare 上的伺服器，交給 Cloudflare Workers AI 翻譯。"
+  },
+  "consentFreeExtra": {
+    "message": "伺服器不保存文字。為了計算每天的次數，會記下安裝 ID 和 IP 位址的雜湊，換日刪除。全頁翻譯不使用免費 AI。"
+  },
+  "consentAITitle": {
+    "message": "AI 模型會把文字送到 $P1$",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "consentAIBody": {
+    "message": "你按下「翻譯」時，選取的文字和它前後各約 200 字；選「全頁翻譯」時，畫面附近的段落和網頁標題，會用你的 API 金鑰，從瀏覽器直接送到 $P1$ 翻譯。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "consentAIExtra": {
+    "message": "這些資料由 $P1$ 依它的隱私政策處理，開發者收不到。金鑰只存在你的 Chrome 裡。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
+  },
+  "consentAccept": {
+    "message": "同意並使用"
+  },
+  "consentUseBuiltin": {
+    "message": "不要，用本機翻譯"
+  },
+  "needConsentFree": {
+    "message": "要用免費 AI，請先點工具列的「文」圖示，看完資料使用說明並按「同意」。這次改用本機翻譯。"
+  },
+  "needConsentAI": {
+    "message": "要用 $P1$，請先點工具列的「文」圖示，看完資料使用說明並按「同意」。",
+    "placeholders": {
+      "p1": {
+        "content": "$1"
+      }
+    }
   }
 }

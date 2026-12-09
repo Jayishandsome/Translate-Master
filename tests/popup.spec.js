@@ -91,3 +91,58 @@ test("免費 AI 停止開放時，設定改回本機翻譯", async ({ context })
   await expect.poll(() => stub(page, () => window.__stub.sync.apiProvider)).toBe("builtin");
   await expect(page.locator(".sense:has(input[value=builtin]) input")).toBeChecked();
 });
+
+test("資料使用說明：選免費 AI 前先說明會送出什麼，按同意才切換；不同意維持本機翻譯", async ({ context }) => {
+  const { page, errors } = await openFixture(context, null, "ext/popup.html", { free: "on", consent: "none" });
+  const panel = page.locator("#consent");
+  await expect(panel).toBeHidden();
+  await page.locator("#engine-free").click();
+  await expect(panel).toBeVisible();
+  await expect(panel).toContainText("免費 AI 會把文字送到雲端");
+  await expect(panel).toContainText("前後各約 200 字");
+  await expect(panel).toContainText("IP 位址的雜湊");
+  await expect(page.locator("#consent a")).toHaveAttribute("href", /privacy\.html$/);
+  // 還沒同意：設定不變
+  expect(await stub(page, () => window.__stub.sync.apiProvider)).toBe("builtin");
+  await page.click("#consent-decline");
+  await expect(panel).toBeHidden();
+  await expect(page.locator(".sense:has(input[value=builtin]) input")).toBeChecked();
+  expect(await stub(page, () => window.__stub.sync.apiProvider)).toBe("builtin");
+
+  await page.locator("#engine-free").click();
+  await page.click("#consent-accept");
+  await expect.poll(() => stub(page, () => window.__stub.sync.apiProvider)).toBe("free");
+  const saved = await stub(page, () => window.__stub.sync.dataConsent);
+  expect(saved.version).toBe(1);
+  expect(saved.free).toBeTruthy();
+  await expect(panel).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test("資料使用說明：每家 AI 服務商各自要同意一次", async ({ context }) => {
+  const { page } = await openFixture(context, null, "ext/popup.html", { consent: "none" });
+  await page.locator(".sense:has(input[value=ai])").click();
+  await expect(page.locator("#consent")).toContainText("Google Gemini");
+  await page.click("#consent-accept");
+  await expect.poll(() => stub(page, () => window.__stub.sync.apiProvider)).toBe("gemini");
+  // 換到沒同意過的服務商：先問，取消就留在原本的服務商
+  await page.selectOption("#provider-select", "openai");
+  await expect(page.locator("#consent")).toContainText("OpenAI");
+  await page.click("#consent-decline");
+  await expect(page.locator("#provider-select")).toHaveValue("gemini");
+  expect(await stub(page, () => window.__stub.sync.apiProvider)).toBe("gemini");
+  // 換回同意過的服務商不必再問
+  await page.selectOption("#provider-select", "openai");
+  await page.click("#consent-accept");
+  await expect.poll(() => stub(page, () => window.__stub.sync.apiProvider)).toBe("openai");
+  await page.selectOption("#provider-select", "gemini");
+  await expect(page.locator("#consent")).toBeHidden();
+});
+
+test("從舊版更新上來、已經在用 AI 但沒同意過：打開設定就看到說明", async ({ context }) => {
+  const { page } = await openFixture(context, null, "ext/popup.html", { provider: "gemini", consent: "none" });
+  await expect(page.locator("#consent")).toBeVisible();
+  await expect(page.locator("#consent")).toContainText("Google Gemini");
+  await page.click("#consent-decline");
+  await expect.poll(() => stub(page, () => window.__stub.sync.apiProvider)).toBe("builtin");
+});

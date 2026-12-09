@@ -146,3 +146,11 @@ test("防點擊劫持：網頁動外層容器會被改回來；容器樣式不�
   await clickButton();
   expect(await sent()).toBe(1);
 });
+
+test("免費 AI 還沒同意：不送出，改用本機翻譯並說明要去設定同意", async ({ context }) => {
+  const { page } = await openFixture(context, null, "pages/article.html", { provider: "free", freemode: "consent" });
+  await selectText(page, "#sel-target", "someone else.");
+  await clickTranslate(page);
+  await expect(page.locator("#ctx-body .ctx-result")).toHaveText("WE RARELY NOTICE HOW MUCH OF THE INTERNET WAS WRITTEN FOR SOMEONE ELSE.");
+  await expect(page.locator("#ctx-body .ctx-notice")).toContainText("同意");
+});

@@ -75,6 +75,21 @@ const FREE_AI = {
   maxChars: 2000,
 };
 
+// 資料使用同意：免費 AI 和每一家服務商，都要使用者在設定視窗看過說明、按下「同意」才會送出文字。
+// 版本要跟 popup.js 的 CONSENT_VERSION 一樣。
+const CONSENT_VERSION = 1;
+
+async function hasConsent(target) {
+  const { dataConsent } = await chrome.storage.sync.get("dataConsent");
+  return Boolean(dataConsent && dataConsent.version === CONSENT_VERSION && dataConsent[target]);
+}
+
+async function requireConsent(provider) {
+  if (!(await hasConsent(provider))) {
+    throw new Error(t("needConsentAI", [PROVIDERS[provider]?.name || provider]));
+  }
+}
+
 // 選字翻譯的輸出上限；全頁翻譯一批的上限見 BATCH_OPTIONS
 const SINGLE_MAX_TOKENS = 2048;
 // 選字翻譯一次最多送出的字數（太長的請用全頁翻譯）；也限制網頁偷塞超長選取時能用掉多少額度
@@ -247,6 +262,8 @@ const utcDay = () => new Date().toISOString().slice(0, 10);
 async function handleFreeTranslation(selectedText, context) {
   const text = String(selectedText || "").trim();
   if (!text) throw new Error(t("errNoText"));
+  // 使用者還沒在設定視窗看過說明並同意：不送出
+  if (!(await hasConsent("free"))) throw new FreeAIError("consent", t("needConsentFree"));
   if (!FREE_AI.endpoint) throw new FreeAIError("unavailable", t("freeFallbackBusy"));
   if (text.length > FREE_AI.maxChars) throw new FreeAIError("too_long", t("freeFallbackLong", [String(FREE_AI.maxChars)]));
 
@@ -368,6 +385,7 @@ async function handleTranslation(selectedText, context) {
     throw new Error(t("errSelectionTooLong", [String(SELECTION_MAX_CHARS)]));
   }
   const settings = await loadAISettings();
+  await requireConsent(settings.provider);
   return await callModel(settings, buildPrompt(selectedText, context, settings.targetLang));
 }
 
@@ -384,6 +402,7 @@ async function handleBatchTranslation(texts, title) {
     .slice(0, BATCH_LIMITS.items)
     .map((t) => String(t ?? "").slice(0, BATCH_LIMITS.itemChars));
   const settings = await loadAISettings();
+  await requireConsent(settings.provider);
   const langLabel = LANGUAGES[settings.targetLang] || LANGUAGES["zh-TW"];
   const pageTitle = String(title || "").replace(/\s+/g, " ").trim().slice(0, 200);
   return await translateList(settings, items, pageTitle, langLabel);

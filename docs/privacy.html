@@ -50,7 +50,9 @@
   table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
   th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--rule); }
   th { font-weight: 700; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); white-space: nowrap; }
-  td:first-child { white-space: nowrap; }
+  td:first-child { min-width: 9em; font-weight: 600; }
+  td { min-width: 7em; }
+  .table table { min-width: 680px; }
   .note { color: var(--ink-2); font-size: 15px; }
   footer { margin-top: 64px; padding-top: 16px; border-top: 2px solid var(--ink); color: var(--ink-3); font-size: 13.5px; }
   @media (max-width: 520px) {
@@ -58,7 +60,6 @@
     .page { padding-top: 32px; }
     h1 { font-size: 28px; }
     .brand b { font-size: 24px; }
-    td:first-child { white-space: normal; }
   }
 </style>
 </head>
@@ -73,209 +74,179 @@
   <!-- ================================================================ 中文 -->
   <section class="policy" id="zh" lang="zh-Hant">
     <h1>隱私權政策</h1>
-    <p class="meta">生效日期：2026 年 10 月 15 日　・　適用版本：3.1.0 起</p>
+    <p class="meta">生效日期：2026 年 12 月 9 日　・　適用版本：3.2.0 起</p>
 
     <div class="summary">
       <p>重點摘要</p>
       <ul>
-        <li>開發者<strong>不收集、不儲存、不出售</strong>你的任何資料，也沒有分析工具、廣告或追蹤程式。開發者唯一的伺服器只在你選用「免費 AI」時轉交翻譯，不保存文字。</li>
-        <li>預設的「本機翻譯」使用 Chrome 內建翻譯，<strong>文字只在你的裝置上處理</strong>。</li>
-        <li>只有在你選用「AI 模型」並親手按下翻譯（或選擇全頁翻譯）時，相關文字才會<strong>從你的瀏覽器直接送到你自己選的 AI 服務商</strong>，使用你自己的 API 金鑰。</li>
-        <li>選用「免費 AI」時，只有選字翻譯會用到它：你按下翻譯的文字經過開發者在 Cloudflare 上的伺服器，交給 Cloudflare Workers AI 翻譯。</li>
+        <li>預設的「本機翻譯」在你的電腦上完成，<strong>不會送出任何文字</strong>。</li>
+        <li>只有在你於設定視窗<strong>看過資料使用說明並按下「同意」</strong>之後，「免費 AI」或「AI 模型」才會送出文字；不同意就不會送出。</li>
+        <li>「AI 模型」從你的瀏覽器直接把文字送到你選的服務商，開發者收不到。</li>
+        <li>「免費 AI」經過開發者在 Cloudflare 上的伺服器翻譯；伺服器<strong>不保存要翻譯的文字</strong>，只記當天的使用次數，換日刪除。</li>
+        <li>開發者<strong>不出售、不出租</strong>任何資料，不用於廣告、不建立使用者檔案，沒有分析或追蹤程式。</li>
       </ul>
     </div>
 
-    <h2><span class="no">壹</span>適用範圍</h2>
-    <p>本政策說明 Chrome 擴充功能「隨選翻譯 — Context Translator」（以下稱「本擴充功能」）如何處理資料。本擴充功能由 JAYlly CAT 以開放原始碼方式提供，原始碼公開在 <a href="https://github.com/Jayishandsome/Translate-Master">GitHub</a>，任何人都可以檢查以下說明是否屬實。</p>
+    <h2><span class="no">壹</span>本政策適用的範圍</h2>
+    <p>本政策說明 Chrome 擴充功能「隨選翻譯 — Context Translator」（以下稱「本擴充功能」），以及它的「免費 AI」伺服器，如何收集、使用、儲存與分享資料。本擴充功能由 JAYlly CAT（GitHub：Jayishandsome）開發並在 Chrome 線上應用程式商店發布。本擴充功能沒有帳號系統，也不要求你提供姓名、電子郵件等個人資料。</p>
 
-    <h2><span class="no">貳</span>開發者不收集的資料</h2>
-    <p>本擴充功能沒有帳號系統。除了你選用的「免費 AI」（見第肆節），開發者沒有接收資料的伺服器。開發者<strong>收不到、也不保存</strong>：</p>
-    <ul>
-      <li>你瀏覽的網址、瀏覽紀錄或網頁內容；</li>
-      <li>你選取或翻譯的文字、翻譯結果（使用免費 AI 時，文字只經過伺服器轉交翻譯，不會記錄或保存）；</li>
-      <li>你的 API 金鑰；</li>
-      <li>使用統計、當機報告、裝置資訊或任何識別資料。</li>
-    </ul>
-    <p>本擴充功能不使用 Cookie、不放廣告，也不載入任何第三方分析或追蹤程式。</p>
-
-    <h2><span class="no">參</span>儲存在你瀏覽器裡的資料</h2>
-    <p>為了記住你的設定，本擴充功能使用 Chrome 提供的 <code>chrome.storage.sync</code> 儲存下列資料。如果你在 Chrome 開啟了同步功能，這些資料會由 Google 同步到你登入同一帳號的其他電腦；開發者無法讀取。你也可以在設定勾選「金鑰只存在這台電腦」，API 金鑰就改存在 <code>chrome.storage.local</code>，不會同步。</p>
+    <h2><span class="no">貳</span>收集與處理哪些資料</h2>
+    <p>下表列出本擴充功能處理的所有資料、在什麼情況下處理、送到或存在哪裡、用途與保存多久。表中沒有列出的資料，本擴充功能都不會收集。</p>
     <div class="table"><table>
-      <thead><tr><th>資料</th><th>用途</th></tr></thead>
+      <thead><tr><th>資料</th><th>什麼時候</th><th>送到／存在哪裡</th><th>用途</th><th>保存多久</th></tr></thead>
       <tbody>
-        <tr><td>選字翻譯開關</td><td>決定選取文字後是否顯示翻譯按鈕</td></tr>
-        <tr><td>翻譯引擎</td><td>本機翻譯，或你選的 AI 服務商</td></tr>
-        <tr><td>API 金鑰</td><td>每家 AI 服務商分開保存，只在呼叫該服務商時使用</td></tr>
-        <tr><td>譯文語言</td><td>要翻成哪一種語言</td></tr>
-        <tr><td>金鑰儲存位置</td><td>金鑰跟著 Chrome 同步，或只存在這台電腦</td></tr>
-        <tr><td>自訂模型名稱</td><td>你在「進階」填的模型名稱（選填）</td></tr>
-        <tr><td>今日翻譯次數</td><td>日期與次數，只用來在設定視窗顯示，不會送出</td></tr>
-        <tr><td>安裝 ID（只存這台電腦）</td><td>第一次使用免費 AI 時隨機產生的編號，只在使用免費 AI 時送出，用來計算每天的次數</td></tr>
-        <tr><td>免費 AI 剩餘次數（只存這台電腦）</td><td>今天還剩幾次，在設定視窗顯示；用完時就不再送出</td></tr>
-        <tr><td>有金鑰的服務商（只存這台電腦）</td><td>只記服務商名稱、不含金鑰，讓網頁上的翻譯按鈕知道要用哪個引擎；網頁裡的程式碼讀不到金鑰</td></tr>
-        <tr><td>可用的站台（只存這台電腦）</td><td>Kimi、MiniMax 有中國站與國際站，記住你的金鑰能用的那一個，下次直接送到那裡</td></tr>
+        <tr><td>你選取的文字，及它前後各約 200 字</td><td>你按下翻譯按鈕，且使用「AI 模型」或「免費 AI」時</td><td>AI 模型：你選的服務商。免費 AI：開發者的伺服器，再交給 Cloudflare Workers AI</td><td>翻譯，並依句子判斷詞義</td><td>開發者不保存。AI 服務商依其隱私政策處理</td></tr>
+        <tr><td>網頁上的段落與網頁標題</td><td>你選擇「全頁翻譯」且使用「AI 模型」時（只送畫面附近的段落，不含選單、頁首頁尾與側欄）</td><td>你選的服務商</td><td>翻譯整頁</td><td>開發者不保存。翻好的段落暫存在該分頁的記憶體裡，重新整理或關閉分頁即清除</td></tr>
+        <tr><td>譯文語言</td><td>每次使用 AI 模型或免費 AI 翻譯時</td><td>同上</td><td>指定要翻成哪種語言</td><td>不保存</td></tr>
+        <tr><td>安裝 ID（隨機產生的編號，與你的身分無關）</td><td>第一次使用免費 AI 時產生，之後每次使用免費 AI 都會送出</td><td>存在你電腦的 <code>chrome.storage.local</code>；隨請求送到開發者的伺服器</td><td>計算每個安裝每天的免費次數</td><td>你的電腦：移除擴充功能時刪除。伺服器：只存當天的次數，換日（UTC）刪除</td></tr>
+        <tr><td>IP 位址</td><td>使用免費 AI 時（任何網路連線都會帶有 IP 位址）</td><td>開發者在 Cloudflare 上的伺服器</td><td>防止濫用：限制每個 IP（或同一段 IPv6 網路）每天與每分鐘的次數</td><td>不保存原始 IP。只保存以密鑰計算的雜湊值，換日刪除，無法還原成 IP。Cloudflare 平台本身依其隱私政策處理連線資料</td></tr>
+        <tr><td>API 金鑰</td><td>你在設定視窗輸入時</td><td>預設存在 <code>chrome.storage.sync</code>（跟著你的 Google 帳號同步）；可改成只存在這台電腦。翻譯時只放在請求標頭中送到對應的服務商</td><td>向你選的服務商驗證身分</td><td>直到你刪除金鑰或移除擴充功能。開發者收不到</td></tr>
+        <tr><td>設定與同意紀錄（開關、翻譯引擎、譯文語言、自訂模型名稱、你同意資料使用說明的時間）</td><td>你變更設定或按下「同意」時</td><td><code>chrome.storage.sync</code></td><td>記住你的設定；確認你已同意才送出資料</td><td>直到你變更設定或移除擴充功能</td></tr>
+        <tr><td>本機統計與狀態（今日翻譯次數、免費 AI 今天剩餘次數、哪些服務商有金鑰、各服務商可用的站台）</td><td>使用時</td><td><code>chrome.storage.sync</code> 或 <code>chrome.storage.local</code></td><td>在設定視窗顯示；選擇正確的引擎與站台</td><td>直到你移除擴充功能。不會送出</td></tr>
       </tbody>
     </table></div>
-    <p>使用全頁翻譯時，翻過的段落會暫存在該分頁的記憶體裡，讓你按「還原」後再翻不必重新送出；重新整理或關閉分頁就會清除，不會寫入硬碟。</p>
-    <p>你可以隨時在設定視窗清除 API 金鑰；移除本擴充功能時，Chrome 會一併刪除上述資料。</p>
+    <p class="note">「本機翻譯」使用 Chrome 內建的翻譯與語言偵測，文字只在你的裝置上處理；第一次使用某個語言時，語言套件由 Chrome 自己下載。內容腳本在網頁上讀取你選取的文字與附近的文字，只用來顯示翻譯按鈕與翻譯；除了上表所述，不會讀取或送出你的瀏覽紀錄、網址、密碼或表單內容。</p>
 
-    <h2><span class="no">肆</span>什麼時候會送出資料</h2>
-    <h3>本機翻譯（預設）</h3>
-    <p>使用 Chrome 內建的翻譯與語言偵測功能，在你的裝置上完成。第一次翻譯某個語言時，Chrome 可能會從 Google 下載語言套件；這個下載由 Chrome 處理，不包含你要翻譯的文字。本擴充功能在這個模式下不會送出任何網頁內容。</p>
-
-    <h3>免費 AI（選用，每天 10 次，不需要金鑰）</h3>
+    <h2><span class="no">參</span>資料的用途</h2>
     <ul>
-      <li><strong>只用在選字翻譯：</strong>你在設定選了「免費 AI」並按下「翻譯」時，選取的文字、它前後各約 200 字、譯文語言和安裝 ID，會送到開發者在 Cloudflare 上執行的伺服器（Cloudflare Workers），再交給 Cloudflare Workers AI 的模型翻譯。全頁翻譯不使用免費 AI，一律在裝置上翻譯。</li>
-      <li><strong>不保存文字：</strong>伺服器不記錄、不保存你要翻譯的文字與譯文。</li>
-      <li><strong>計算次數：</strong>伺服器只記下當天的使用次數，對應安裝 ID 與你的 IP 位址的雜湊值（IPv6 以同一段網路計算），不存原始 IP。雜湊用的密鑰隨機產生後直接存進 Cloudflare 的加密設定（寫入後讀不回來），不在任何儲存空間或備份裡；雜湊也加上當天日期。所以存下來的雜湊無法還原成 IP，也無法跨日比對。次數換日就刪除。</li>
-      <li>次數用完或服務暫時不能用時，這次的翻譯改在裝置上完成，不會送出。</li>
-      <li>Cloudflare 處理這些資料的方式，依 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隱私權政策</a>。</li>
+      <li>只用於提供翻譯功能，以及維持免費 AI 服務正常運作（例如防止濫用）。</li>
+      <li>不用於廣告、行銷、建立使用者檔案、判斷信用或其他與翻譯無關的用途。</li>
+      <li>開發者不會人工閱讀你要翻譯的文字，也不會用它來訓練模型。</li>
     </ul>
 
-    <h3>AI 模型（選用，需你自己的 API 金鑰）</h3>
+    <h2><span class="no">肆</span>與誰分享</h2>
+    <p>資料只會在你選用並同意之後，分享給下列對象，且只為了翻譯：</p>
     <ul>
-      <li><strong>選字翻譯：</strong>你按下「翻譯」時，選取的文字和它前後各約 200 字會送到你選的服務商，用來判斷詞義與上下文。</li>
-      <li><strong>全頁翻譯：</strong>你在右鍵選單選擇「全頁翻譯」後，畫面附近的段落會連同網頁標題分批送出；往下捲動時才會送出後面的段落。網站的選單、導覽列、頁首頁尾與側欄不會送出。</li>
-      <li>不會送出網頁網址或 Cookie；全頁翻譯也不會送出輸入框裡的內容。</li>
-      <li>資料從你的瀏覽器<strong>直接</strong>傳到服務商，不經過開發者；API 金鑰放在請求標頭中，只傳給對應的服務商。</li>
-      <li>只有你親手操作時才會開始送出：翻譯按鈕、譯文浮窗和全頁翻譯的狀態列放在封閉的 Shadow DOM 裡，網頁上的程式讀不到選字翻譯的譯文、改不了這些按鈕，也無法代替你按下去；按鈕剛出現就被點、或外層容器被網頁改動或搬走時，點了也不算。全頁翻譯的譯文會直接放進網頁裡，所以網頁本身讀得到。</li>
-      <li>全頁翻譯開始後，之後載入的段落會接著送出；每一頁用 AI 翻到約 4 萬字時會先暫停，問你要不要繼續。選字翻譯一次最多 5,000 字。</li>
+      <li><strong>你選的 AI 服務商</strong>（使用「AI 模型」時）：Google（Gemini API）、OpenAI、Anthropic（Claude）、DeepSeek、Moonshot AI（Kimi）或 MiniMax。資料從你的瀏覽器直接送到該服務商，並受該服務商的隱私政策約束。</li>
+      <li><strong>Cloudflare, Inc.</strong>（使用「免費 AI」時）：開發者的伺服器執行在 Cloudflare Workers 上，翻譯由 Cloudflare Workers AI 的模型完成。Cloudflare 處理這些資料的方式依 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare 隱私權政策</a>。</li>
     </ul>
-    <p>送出後，資料如何保存與使用，依各服務商的政策而定：</p>
-    <ul>
-      <li>Google Gemini：<a href="https://policies.google.com/privacy">Google 隱私權政策</a>、<a href="https://ai.google.dev/gemini-api/terms">Gemini API 附加條款</a></li>
-      <li>OpenAI：<a href="https://openai.com/policies/privacy-policy/">Privacy Policy</a></li>
-      <li>Anthropic（Claude）：<a href="https://www.anthropic.com/legal/privacy">Privacy Policy</a></li>
-      <li>DeepSeek：<a href="https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html">Privacy Policy</a></li>
-      <li>Kimi（Moonshot AI）：<a href="https://platform.kimi.ai/docs/agreement/userprivacy">Kimi OpenPlatform Privacy Policy</a></li>
-      <li>MiniMax：<a href="https://www.minimax.io/privacy-policy-v2.html">Privacy Policy</a></li>
-    </ul>
-    <p class="note">提醒：依 Gemini API 附加條款，使用<strong>免費額度</strong>時，Google 可能用你送出的內容改進其產品，並可能由人員審閱。處理敏感內容時，建議使用付費方案，或改用本機翻譯。</p>
+    <p>除了上述對象，開發者不會把資料轉移、出售或出租給任何第三方，包括廣告平台、資料仲介或其他資訊轉售商。唯一的例外是依法律要求必須提供時。</p>
 
-    <h2><span class="no">伍</span>權限說明</h2>
+    <h2><span class="no">伍</span>安全</h2>
     <ul>
-      <li><code>storage</code>：保存上述設定與 API 金鑰。</li>
+      <li>所有網路傳輸都使用 HTTPS 加密。</li>
+      <li>API 金鑰只放在請求標頭中、只傳給對應的服務商，不會出現在網址裡，也不會傳給開發者。</li>
+      <li>網頁上的程式讀不到 API 金鑰，也讀不到選字翻譯的譯文：翻譯按鈕與浮窗放在封閉的 Shadow DOM 裡。全頁翻譯的譯文會直接放進網頁，網頁本身讀得到。</li>
+      <li>免費 AI 伺服器不寫入任何文字；計數資料只含雜湊值，且每天刪除。</li>
+    </ul>
+
+    <h2><span class="no">陸</span>你的選擇與控制</h2>
+    <ul>
+      <li><strong>事先同意</strong>：第一次選用「免費 AI」或任何一家 AI 服務商時，設定視窗會說明會送出哪些資料、送到哪裡；你按下「同意」之前不會送出任何文字。說明內容有重大改變時，會再請你同意一次。</li>
+      <li><strong>撤回</strong>：隨時可以在設定視窗切回「本機翻譯」，之後就不會再送出文字；也可以刪除已儲存的金鑰，或關閉選字翻譯。</li>
+      <li><strong>刪除</strong>：移除擴充功能會刪除存在你電腦上的所有資料（同步到 Google 帳號的設定，可在 Chrome 的同步設定中清除）。免費 AI 伺服器上的計數每天自動刪除。</li>
+      <li><strong>查詢</strong>：開發者無法從伺服器上的資料辨認出你是誰；若有任何關於你資料的問題，請用下方的聯絡方式詢問。</li>
+    </ul>
+
+    <h2><span class="no">柒</span>權限說明</h2>
+    <ul>
+      <li><code>storage</code>：保存設定、同意紀錄與金鑰。</li>
       <li><code>contextMenus</code>：在右鍵選單加入「全頁翻譯」。</li>
-      <li><code>activeTab</code>、<code>scripting</code>：在你點選「全頁翻譯」的那一刻，若該分頁還沒載入本擴充功能（例如安裝前就開著的分頁），暫時把翻譯程式加到這一頁。只對你操作的分頁有效。</li>
-      <li>網站存取（所有網站的內容腳本）：在你選取文字時顯示翻譯按鈕，並在你要求時翻譯網頁。網頁內容只在你的瀏覽器裡讀取，除非你選用免費 AI 或 AI 模型並觸發翻譯，否則不會送出。</li>
-      <li>本擴充功能只會連線到上列 AI 服務商的 API 網域，以及你選用免費 AI 時的開發者伺服器。</li>
+      <li><code>activeTab</code> + <code>scripting</code>：在你從右鍵選單選擇全頁翻譯時，把翻譯程式加到目前這一頁（只在安裝或更新前就已開啟的分頁需要）。</li>
+      <li>內容腳本在所有網頁上執行，用來顯示選字翻譯按鈕與全頁翻譯；它只在你操作時讀取網頁文字。</li>
+      <li>主機權限只有各 AI 服務商的 API 網域。免費 AI 伺服器以一般的 HTTPS 請求連線，不需要額外權限。</li>
     </ul>
 
-    <h2><span class="no">陸</span>Chrome 線上應用程式商店使用者資料政策</h2>
-    <p>本擴充功能對使用者資料的使用，遵守 <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome 線上應用程式商店使用者資料政策</a>，包括「有限使用」（Limited Use）規定：資料只用來提供你所要求的翻譯功能；不出售；不轉移給第三方，除非是應你的要求送到你選的 AI 服務商，或在你選用免費 AI 時交給 Cloudflare Workers AI 翻譯；不用於廣告、信用評估或其他無關用途；開發者不會讀取或保存這些資料。</p>
+    <h2><span class="no">捌</span>Chrome 線上應用程式商店「有限使用」聲明</h2>
+    <p>本擴充功能使用及轉移從 Chrome 取得的資訊時，遵守 <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome 線上應用程式商店使用者資料政策</a>，包括其中的「有限使用」規定：資料只用於提供或改善本擴充功能單一、清楚說明的用途（翻譯）；不轉移給第三方，除非是應你的要求送到你選的 AI 服務商，或在你選用免費 AI 時交給 Cloudflare Workers AI 翻譯；不用於個人化廣告；不用於判斷信用或放貸；開發者不會讀取或保存這些資料。</p>
 
-    <h2><span class="no">柒</span>兒童隱私</h2>
-    <p>本擴充功能不是為 13 歲以下兒童設計，也不會在知情的情況下收集兒童的個人資料。</p>
+    <h2><span class="no">玖</span>兒童隱私</h2>
+    <p>本擴充功能並非以 13 歲以下兒童為對象，也不會在知情的情況下收集兒童的個人資料。</p>
 
-    <h2><span class="no">捌</span>政策變更</h2>
-    <p>如果資料處理方式有所改變，會更新本頁並修改上方的生效日期；重大變更也會寫在 GitHub 的版本說明中。</p>
+    <h2><span class="no">拾</span>政策變更</h2>
+    <p>資料處理方式改變時，會更新本頁與上方的生效日期，並在 GitHub 的版本說明中註明；改變會影響你同意過的內容時，設定視窗會再請你同意一次。</p>
 
-    <h2><span class="no">玖</span>聯絡方式</h2>
-    <p>對本政策有疑問，請在 <a href="https://github.com/Jayishandsome/Translate-Master/issues">GitHub Issues</a> 提出。發現安全性問題，請透過 <a href="https://github.com/Jayishandsome/Translate-Master/security/advisories/new">私下回報</a>，不要公開張貼。</p>
+    <h2><span class="no">拾壹</span>聯絡方式</h2>
+    <p>對本政策或你的資料有任何問題，請在 <a href="https://github.com/Jayishandsome/Translate-Master/issues">GitHub Issues</a> 提出，或寄信到 Chrome 線上應用程式商店頁面上列出的開發人員信箱。回報安全性問題，請使用 <a href="https://github.com/Jayishandsome/Translate-Master/security/advisories/new">私下回報</a>，不要公開張貼。</p>
   </section>
 
   <!-- ================================================================ English -->
   <section class="policy" id="en" lang="en">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: October 15, 2026 · Applies to version 3.1.0 and later</p>
+    <p class="meta">Effective date: December 9, 2026 · Applies to version 3.2.0 and later</p>
 
     <div class="summary">
-      <p>Summary</p>
+      <p>In short</p>
       <ul>
-        <li>The developer <strong>does not collect, store or sell</strong> any of your data. There are no analytics, ads or trackers. The developer's only server is used just to pass on translations when you choose Free AI, and it keeps no text.</li>
-        <li>The default <strong>on-device mode</strong> uses Chrome's built-in translation, so text is processed only on your device.</li>
-        <li>Only if you choose an <strong>AI model</strong> and then click Translate (or choose full-page translation) is the relevant text sent <strong>directly from your browser to the AI provider you picked</strong>, using your own API key.</li>
-        <li>With <strong>Free AI</strong>, only selection translation uses it: the text you choose to translate passes through the developer's server on Cloudflare to Cloudflare Workers AI.</li>
+        <li>The default <strong>on-device mode</strong> translates on your computer and <strong>sends no text anywhere</strong>.</li>
+        <li>Free AI and AI models send text <strong>only after you have read the data-use notice in the settings window and clicked “Agree”</strong>. If you don't agree, nothing is sent.</li>
+        <li>AI models receive text directly from your browser; the developer never receives it.</li>
+        <li>Free AI goes through the developer's server on Cloudflare, which <strong>keeps no text</strong> and only counts today's use, deleted when the day changes.</li>
+        <li>The developer <strong>does not sell or rent</strong> any data, uses none of it for advertising or profiling, and runs no analytics or trackers.</li>
       </ul>
     </div>
 
     <h2><span class="no">1</span>Scope</h2>
-    <p>This policy explains how the Chrome extension “隨選翻譯 — Context Translator” (the “extension”) handles data. The extension is open source and published by JAYlly CAT; the code is on <a href="https://github.com/Jayishandsome/Translate-Master">GitHub</a>, so anyone can verify what is described here.</p>
+    <p>This policy explains how the Chrome extension “Context Translator” (隨選翻譯, “the extension”) and its Free AI server collect, use, store and share data. The extension is developed by JAYlly CAT (GitHub: Jayishandsome) and published on the Chrome Web Store. It has no accounts and never asks for your name, email address or other personal details.</p>
 
-    <h2><span class="no">2</span>What the developer does not collect</h2>
-    <p>The extension has no accounts. Apart from the optional Free AI described in section 4, there are no developer-operated servers that receive data. The developer <strong>never receives or stores</strong>:</p>
-    <ul>
-      <li>the pages you visit, your browsing history or page content;</li>
-      <li>the text you select or translate, or the translations (with Free AI, text only passes through the server to be translated and is never logged or stored);</li>
-      <li>your API keys;</li>
-      <li>usage statistics, crash reports, device information or any identifiers.</li>
-    </ul>
-    <p>The extension sets no cookies, shows no ads and loads no third-party analytics or tracking code.</p>
-
-    <h2><span class="no">3</span>Data stored in your browser</h2>
-    <p>To remember your settings, the extension uses Chrome's <code>chrome.storage.sync</code>. If Chrome Sync is turned on, Google syncs this data to your other computers signed in to the same account; the developer cannot read it. If you tick “Keep keys on this computer only” in the settings, API keys are stored in <code>chrome.storage.local</code> instead and are not synced.</p>
+    <h2><span class="no">2</span>Data collected and processed</h2>
+    <p>The table lists every kind of data the extension handles, when, where it goes or is stored, why, and for how long. The extension collects nothing that is not listed here.</p>
     <div class="table"><table>
-      <thead><tr><th>Data</th><th>Purpose</th></tr></thead>
+      <thead><tr><th>Data</th><th>When</th><th>Sent to / stored in</th><th>Purpose</th><th>Kept for</th></tr></thead>
       <tbody>
-        <tr><td>Selection translation on/off</td><td>Whether to show the Translate button after you select text</td></tr>
-        <tr><td>Translation engine</td><td>On-device translation, or the AI provider you chose</td></tr>
-        <tr><td>API keys</td><td>Kept per provider and used only when calling that provider</td></tr>
-        <tr><td>Target language</td><td>The language to translate into</td></tr>
-        <tr><td>Key storage</td><td>Whether API keys sync with Chrome or stay on this computer</td></tr>
-        <tr><td>Custom model name</td><td>A model name you entered under Advanced (optional)</td></tr>
-        <tr><td>Translations today</td><td>A date and a count, shown in the settings window only; never sent anywhere</td></tr>
-        <tr><td>Install ID (this computer only)</td><td>A random ID created the first time you use Free AI; sent only with Free AI requests, to count daily use</td></tr>
-        <tr><td>Free AI remaining (this computer only)</td><td>How many free translations are left today, shown in the settings window; when none are left, nothing is sent</td></tr>
-        <tr><td>Providers with a key (this computer only)</td><td>Provider names only, never the keys, so the Translate button on web pages knows which engine to use; code running in web pages never reads your keys</td></tr>
-        <tr><td>Working endpoint (this computer only)</td><td>Kimi and MiniMax have China and international sites; remembers the one your key works with, so requests go straight there</td></tr>
+        <tr><td>Text you select, plus about 200 characters on each side</td><td>When you click Translate using an AI model or Free AI</td><td>AI model: the provider you chose. Free AI: the developer's server, then Cloudflare Workers AI</td><td>Translation, including word meaning in context</td><td>Not kept by the developer. AI providers handle it under their own privacy policies</td></tr>
+        <tr><td>Page paragraphs and the page title</td><td>When you choose full-page translation with an AI model (only paragraphs near your view; never menus, headers, footers or sidebars)</td><td>The provider you chose</td><td>Translating the page</td><td>Not kept by the developer. Translated paragraphs are cached in that tab's memory and cleared when you reload or close it</td></tr>
+        <tr><td>Target language</td><td>Each AI or Free AI translation</td><td>As above</td><td>Choosing the output language</td><td>Not kept</td></tr>
+        <tr><td>Install ID (a random number not tied to your identity)</td><td>Created the first time you use Free AI and sent with each Free AI request</td><td>Stored in <code>chrome.storage.local</code> on your computer; sent to the developer's server</td><td>Counting each install's free translations per day</td><td>Your computer: until you remove the extension. Server: only today's count, deleted when the UTC day changes</td></tr>
+        <tr><td>IP address</td><td>When you use Free AI (every network connection carries one)</td><td>The developer's server on Cloudflare</td><td>Preventing abuse: daily and per-minute limits per IP (or IPv6 network block)</td><td>The raw IP is never stored. Only a keyed hash is stored, deleted when the day changes, and it cannot be turned back into an IP. Cloudflare's platform handles connection data under its own privacy policy</td></tr>
+        <tr><td>API keys</td><td>When you enter them in the settings window</td><td>By default <code>chrome.storage.sync</code> (synced with your Google account), or this computer only if you choose. Sent only in request headers to the matching provider</td><td>Authenticating with the provider you chose</td><td>Until you delete the key or remove the extension. Never sent to the developer</td></tr>
+        <tr><td>Settings and consent records (on/off switch, engine, target language, custom model names, when you agreed to the data-use notice)</td><td>When you change a setting or click Agree</td><td><code>chrome.storage.sync</code></td><td>Remembering your settings; checking you have agreed before any data is sent</td><td>Until you change them or remove the extension</td></tr>
+        <tr><td>Local counters and state (translations today, Free AI translations left today, which providers have a key, which endpoint works for each provider)</td><td>During use</td><td><code>chrome.storage.sync</code> or <code>chrome.storage.local</code></td><td>Display in the settings window; picking the right engine and endpoint</td><td>Until you remove the extension. Never sent</td></tr>
       </tbody>
     </table></div>
-    <p>During full-page translation, translated paragraphs are kept in that tab's memory so that restoring and translating again does not resend them. This is cleared when you reload or close the tab and is never written to disk.</p>
-    <p>You can clear an API key in the settings window at any time. Removing the extension makes Chrome delete all of the data above.</p>
+    <p class="note">On-device mode uses Chrome's built-in translation and language detection, so text is processed only on your device; Chrome itself downloads language packs the first time a language is used. The content script reads the text you select and the text around it only to show the Translate button and translate. Apart from what the table describes, it never reads or sends your browsing history, URLs, passwords or form contents.</p>
 
-    <h2><span class="no">4</span>When data is sent</h2>
-    <h3>On-device translation (default)</h3>
-    <p>Uses Chrome's built-in translation and language detection on your device. The first time you translate a language, Chrome may download a language pack from Google; Chrome handles that download and it does not contain the text you translate. In this mode the extension sends no page content anywhere.</p>
-
-    <h3>Free AI (optional, 10 a day, no key needed)</h3>
+    <h2><span class="no">3</span>How data is used</h2>
     <ul>
-      <li><strong>Selection translation only:</strong> when you choose Free AI in the settings and click Translate, the selected text, about 200 characters on each side of it, the target language and the install ID are sent to a server the developer runs on Cloudflare (Cloudflare Workers), which passes them to a Cloudflare Workers AI model for translation. Full-page translation never uses Free AI; it always runs on your device.</li>
-      <li><strong>No text is kept:</strong> the server does not log or store the text you translate or the translation.</li>
-      <li><strong>Counting use:</strong> the server keeps only today's count, keyed by the install ID and a hash of your IP address (for IPv6, of your network block); the IP itself is never stored. The key used for the hash is randomly generated and stored straight into Cloudflare's encrypted settings (it cannot be read back), never in storage or backups, and the hash also includes the date. So the stored hashes cannot be turned back into an IP or linked across days. Counts are deleted when the day changes.</li>
-      <li>When the free translations are used up or the service is unavailable, that translation is done on your device instead and nothing is sent.</li>
-      <li>Cloudflare handles this data under the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
+      <li>Only to provide translation and to keep the Free AI service working (for example, preventing abuse).</li>
+      <li>Never for advertising, marketing, profiling, creditworthiness or any purpose unrelated to translation.</li>
+      <li>The developer does not read the text you translate and does not use it to train models.</li>
     </ul>
 
-    <h3>AI models (optional, your own API key)</h3>
+    <h2><span class="no">4</span>Who data is shared with</h2>
+    <p>Data is shared only with the following, only after you choose and agree, and only for translation:</p>
     <ul>
-      <li><strong>Selection translation:</strong> when you click Translate, the selected text and about 200 characters on each side of it are sent to the provider you chose, to resolve word sense and context.</li>
-      <li><strong>Full-page translation:</strong> after you choose “全頁翻譯” (Translate full page) from the right-click menu, paragraphs near the visible area are sent in batches together with the page title; later paragraphs are sent only as you scroll to them. Site menus, navigation bars, site headers and footers, and sidebars are not sent.</li>
-      <li>Page URLs and cookies are never sent, and full-page translation skips form fields.</li>
-      <li>Requests go <strong>directly</strong> from your browser to the provider, never through the developer. Your API key is sent in a request header, only to the matching provider.</li>
-      <li>Nothing is sent until you act: the Translate button, the translation card and the full-page status bar live in a closed Shadow DOM, so scripts on a web page cannot read selection translations, change these buttons, or press them for you. A click does not count if the button has only just appeared or the page has changed or moved its container. Full-page translations are inserted into the page itself, so the page can read those.</li>
-      <li>Once full-page translation has started, paragraphs that load later are sent too; after about 40,000 characters on one page, AI translation pauses and asks before continuing. Selection translation sends at most 5,000 characters at a time.</li>
+      <li><strong>The AI provider you chose</strong> (AI model mode): Google (Gemini API), OpenAI, Anthropic (Claude), DeepSeek, Moonshot AI (Kimi) or MiniMax. Data goes directly from your browser to that provider and is subject to its privacy policy.</li>
+      <li><strong>Cloudflare, Inc.</strong> (Free AI): the developer's server runs on Cloudflare Workers and translation is done by a Cloudflare Workers AI model. Cloudflare handles this data under the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</li>
     </ul>
-    <p>Once sent, the data is governed by the provider's own policies:</p>
-    <ul>
-      <li>Google Gemini: <a href="https://policies.google.com/privacy">Google Privacy Policy</a>, <a href="https://ai.google.dev/gemini-api/terms">Gemini API Additional Terms</a></li>
-      <li>OpenAI: <a href="https://openai.com/policies/privacy-policy/">Privacy Policy</a></li>
-      <li>Anthropic (Claude): <a href="https://www.anthropic.com/legal/privacy">Privacy Policy</a></li>
-      <li>DeepSeek: <a href="https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html">Privacy Policy</a></li>
-      <li>Kimi (Moonshot AI): <a href="https://platform.kimi.ai/docs/agreement/userprivacy">Kimi OpenPlatform Privacy Policy</a></li>
-      <li>MiniMax: <a href="https://www.minimax.io/privacy-policy-v2.html">Privacy Policy</a></li>
-    </ul>
-    <p class="note">Note: under the Gemini API Additional Terms, content sent on the <strong>free tier</strong> may be used by Google to improve its products and may be reviewed by people. For sensitive content, use a paid plan or on-device translation.</p>
+    <p>Apart from these, the developer never transfers, sells or rents data to any third party, including advertising platforms, data brokers or other information resellers, except where required by law.</p>
 
-    <h2><span class="no">5</span>Permissions</h2>
+    <h2><span class="no">5</span>Security</h2>
     <ul>
-      <li><code>storage</code>: saves the settings and API keys described above.</li>
-      <li><code>contextMenus</code>: adds “全頁翻譯” (Translate full page) to the right-click menu.</li>
-      <li><code>activeTab</code>, <code>scripting</code>: when you choose full-page translation on a tab where the extension is not loaded yet (for example, a tab opened before installation), the translation code is added to that one page. This applies only to the tab you act on.</li>
-      <li>Site access (content script on all sites): shows the Translate button when you select text and translates the page when you ask. Page content is read only inside your browser and is sent nowhere unless you use Free AI or an AI model and trigger a translation.</li>
-      <li>The extension connects only to the API domains of the AI providers listed above, and to the developer's server when you use Free AI.</li>
+      <li>All network traffic is encrypted with HTTPS.</li>
+      <li>API keys are sent only in request headers and only to the matching provider; they never appear in URLs and are never sent to the developer.</li>
+      <li>Scripts on web pages cannot read your API keys or selection translations: the Translate button and the translation card live in a closed Shadow DOM. Full-page translations are inserted into the page itself, so the page can read those.</li>
+      <li>The Free AI server writes no text; its counters contain only hashes and are deleted daily.</li>
     </ul>
 
-    <h2><span class="no">6</span>Chrome Web Store User Data Policy</h2>
-    <p>The use of user data by this extension complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements: data is used only to provide the translation you request; it is not sold; it is not transferred to third parties except to the AI provider you chose, at your request, or to Cloudflare Workers AI for translation when you use Free AI; it is not used for advertising, creditworthiness or any unrelated purpose; and the developer does not read or store it.</p>
+    <h2><span class="no">6</span>Your choices and control</h2>
+    <ul>
+      <li><strong>Consent first</strong>: the first time you choose Free AI or any AI provider, the settings window explains what is sent and where; no text is sent until you click Agree. If the notice changes materially, you are asked again.</li>
+      <li><strong>Withdraw</strong>: switch back to on-device mode at any time and no more text is sent; you can also delete stored keys or turn selection translation off.</li>
+      <li><strong>Delete</strong>: removing the extension deletes all data stored on your computer (settings synced to your Google account can be cleared in Chrome's sync settings). Free AI server counters are deleted automatically every day.</li>
+      <li><strong>Questions</strong>: the developer cannot identify you from the server's data; for any question about your data, use the contact details below.</li>
+    </ul>
 
-    <h2><span class="no">7</span>Children's privacy</h2>
+    <h2><span class="no">7</span>Permissions</h2>
+    <ul>
+      <li><code>storage</code>: keeping settings, consent records and keys.</li>
+      <li><code>contextMenus</code>: the “Translate full page” item in the right-click menu.</li>
+      <li><code>activeTab</code> + <code>scripting</code>: adding the translator to the current page when you choose full-page translation from the menu (needed only for tabs opened before the extension was installed or updated).</li>
+      <li>The content script runs on all pages to show the Translate button and translate full pages; it reads page text only when you act.</li>
+      <li>Host permissions cover only the AI providers' API domains. The Free AI server is reached with a standard HTTPS request and needs no extra permission.</li>
+    </ul>
+
+    <h2><span class="no">8</span>Chrome Web Store Limited Use</h2>
+    <p>The use and transfer of information received from Chrome complies with the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements: data is used only to provide or improve the extension's single, clearly described purpose (translation); it is not transferred to third parties except to the AI provider you chose, at your request, or to Cloudflare Workers AI for translation when you use Free AI; it is not used for personalized advertising or to determine creditworthiness or for lending; and the developer does not read or store it.</p>
+
+    <h2><span class="no">9</span>Children's privacy</h2>
     <p>The extension is not directed to children under 13 and does not knowingly collect personal information from children.</p>
 
-    <h2><span class="no">8</span>Changes to this policy</h2>
-    <p>If the way data is handled changes, this page and the effective date above will be updated; significant changes will also be noted in the release notes on GitHub.</p>
+    <h2><span class="no">10</span>Changes to this policy</h2>
+    <p>If the way data is handled changes, this page and the effective date above will be updated and the change noted in the GitHub release notes; if a change affects what you agreed to, the settings window will ask you to agree again.</p>
 
-    <h2><span class="no">9</span>Contact</h2>
-    <p>Questions about this policy can be raised in <a href="https://github.com/Jayishandsome/Translate-Master/issues">GitHub Issues</a>. To report a security issue, please use <a href="https://github.com/Jayishandsome/Translate-Master/security/advisories/new">private vulnerability reporting</a> instead of posting publicly.</p>
+    <h2><span class="no">11</span>Contact</h2>
+    <p>Questions about this policy or your data can be raised in <a href="https://github.com/Jayishandsome/Translate-Master/issues">GitHub Issues</a> or sent to the developer email listed on the Chrome Web Store page. To report a security issue, please use <a href="https://github.com/Jayishandsome/Translate-Master/security/advisories/new">private vulnerability reporting</a> instead of posting publicly.</p>
   </section>
 
   <footer>© 2026 JAYlly CAT · 隨選翻譯 Context Translator · <a href="https://github.com/Jayishandsome/Translate-Master">GitHub</a></footer>

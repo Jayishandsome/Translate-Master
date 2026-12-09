@@ -13,6 +13,10 @@
       apiProvider: q.get("provider") || "builtin",
       apiKeys: q.get("keys") === "none" ? {} : { gemini: "AIza-test", claude: "sk-ant-test" },
       targetLang: q.get("target") || "zh-TW",
+      // 資料使用同意：預設全部已同意；?consent=none 模擬還沒同意（例如從舊版更新上來）
+      ...(q.get("consent") === "none" ? {} : {
+        dataConsent: { version: 1, free: "2026-12-09", gemini: "2026-12-09", openai: "2026-12-09", claude: "2026-12-09", deepseek: "2026-12-09", kimi: "2026-12-09", minimax: "2026-12-09" },
+      }),
     },
     local: {},
     listeners: [],          // storage.onChanged
@@ -105,6 +109,7 @@
     // 免費 AI：?freemode=quota 模擬今天的次數用完
     if (msg?.action === "translate" && S.sync.apiProvider === "free") {
       if (q.get("freemode") === "quota") return { success: false, fallback: "quota", error: "今天的免費 AI 次數用完了，這次改用本機翻譯。" };
+      if (q.get("freemode") === "consent") return { success: false, fallback: "consent", error: "要用免費 AI，請先點工具列的「文」圖示，看完資料使用說明並按「同意」。這次改用本機翻譯。" };
       return { success: true, data: `免費譯:${msg.text}`, free: { remaining: 9, limit: 10 } };
     }
     if (msg?.action === "translate") {

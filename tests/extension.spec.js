@@ -21,7 +21,13 @@ async function launch({ lang = "en-US" } = {}) {
     });
     const sw = await serviceWorker(context, 10_000);
     // 背景程式剛啟動時，chrome.* API 可能還沒接上
-    if (sw && (await waitFor(() => sw.evaluate(() => Boolean(globalThis.chrome?.storage?.sync)), 10_000))) return { context, sw };
+    if (sw && (await waitFor(() => sw.evaluate(() => Boolean(globalThis.chrome?.storage?.sync)), 10_000))) {
+      // 測試裡預設已同意資料使用說明（沒同意的情況另外測）
+      await sw.evaluate(() => chrome.storage.sync.set({
+        dataConsent: { version: 1, free: "t", gemini: "t", openai: "t", claude: "t", deepseek: "t", kimi: "t", minimax: "t" },
+      }));
+      return { context, sw };
+    }
     await context.close();
     if (attempt === 3) throw new Error("The extension's service worker did not start");
   }
@@ -272,5 +278,31 @@ test("安全：免費 AI 今天用完就不送出；Kimi 記住能用的站台�
   await sw.evaluate(() => { preferredEndpointCache = null; });
   expect(await sw.evaluate(() => handleTranslation("hello again", "hello again"))).toBe("OK");
   expect(calls.map((c) => c.host)).toEqual(["api.moonshot.cn", "api.moonshot.ai", "api.moonshot.ai"]);
+  await context.close();
+});
+
+test("沒同意資料使用說明：AI 和免費 AI 都不送出任何請求", async () => {
+  const { context, sw } = await launch();
+  const calls = await fakeProviders(context, (call) => okReply(call, "譯文"));
+  const free = [];
+  await context.route("https://free.test/**", (route) => { free.push(route.request().url()); return route.abort(); });
+  await sw.evaluate(async () => {
+    FREE_AI.endpoint = "https://free.test";
+    await chrome.storage.sync.remove("dataConsent");
+    await chrome.storage.sync.set({ apiProvider: "gemini", apiKeys: { gemini: "KEY" }, keyStorage: "sync", customModels: {} });
+  });
+  const single = await sw.evaluate(() => handleTranslation("hello", "hello").then(() => null, (e) => e.message));
+  expect(single).toMatch(/Gemini/);
+  const batch = await sw.evaluate(() => handleBatchTranslation(["a", "b"], "t").then(() => null, (e) => e.message));
+  expect(batch).toMatch(/Gemini/);
+  const freeReason = await sw.evaluate(() => handleFreeTranslation("hello", "x").then(() => null, (e) => e.reason));
+  expect(freeReason).toBe("consent");
+  expect(calls).toHaveLength(0);
+  expect(free).toHaveLength(0);
+
+  // 同意過之後就會送出
+  await sw.evaluate(() => chrome.storage.sync.set({ dataConsent: { version: 1, gemini: "t" } }));
+  expect(await sw.evaluate(() => handleTranslation("hello", "hello"))).toBe("譯文");
+  expect(calls).toHaveLength(1);
   await context.close();
 });
